@@ -1,5 +1,3 @@
-# Getting Started
-
 ## Installation
 
 First of all, you should install [.Net Core Runtime](https://dotnet.microsoft.com/download) 2.1 or later. You can choose the appropriate version for your operating system.
