@@ -2,7 +2,7 @@
 
 What is DbUp Command Line Interface
 
-* [Getting Started](/GettingStarted.md)
+* [Getting Started](Getting-Started.md)
 
 Installation
 
