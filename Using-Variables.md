@@ -90,4 +90,4 @@ DbUp-Cli uses all the sources of environment variables in certain order:
 dbup upgrade -e "file.1.env" "relative-path/file.2.txt" "absolute-path\file.3.txt"
 ```
 
-An environment variable will be overriden with the variable with the same name declared in '.env' file in a current directory, which will be overriden the next one from a '.env', placed next to a configuration file, and then will have been overriden by variables given in files 'file.1.env' 'file.2.txt' and so on. The last ones are applying in order of command line.
+An environment variable will be overriden with the variable with the same name declared in the '.env' file in the current directory, which will be overriden by the next one from the '.env', placed next to the configuration file, and then will have been overriden by variables in files 'file.1.env', 'file.2.txt' and so on. The last ones are applying in order of occurence in a command line.
