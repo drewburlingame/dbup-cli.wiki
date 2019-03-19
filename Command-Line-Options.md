@@ -33,6 +33,8 @@ Database is up-to-date. Upgrade is not required.
 If migration is required, it finishes with code -1:
 
 ```bash
+> dbup status
+
 Database upgrade is required.
 You have 1 more scripts to execute.
 ```
