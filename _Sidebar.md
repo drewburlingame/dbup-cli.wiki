@@ -1,7 +1,7 @@
-[Installation](../Home.md#installation)
+[Installation](../Home#installation)
 
-[Getting Started](./Home.md#getting-started)
+[Getting Started](./Home#getting-started)
 
-[Configuration File](./Home.md#configuration-file)
+[Configuration File](./Home#configuration-file)
 
 [](./Home.md#)
