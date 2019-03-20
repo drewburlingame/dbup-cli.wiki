@@ -4,11 +4,11 @@
 
 [Configuration File](./Home#configuration-file)
 
-    [Required Options](./Homed#required-options)
+    [Required Options](./Home#required-options)
 
-    [Transaction Related Options](./Homed#transaction-related-options)
+    [Transaction Related Options](./Home#transaction-related-options)
 
-[](./Homed#)
-[](./Homed#)
+[](./Home#)
+[](./Home#)
 
 https://github.com/drwatson1/dbup-cli/wiki#transaction-related-options
