@@ -236,9 +236,11 @@ You can enable or disable console output from DbUp engine and from scripts separ
 
 ### Script selection
 
+#### Folders
+
 By-default, the tool finds only the `*.sql` files from a current directory, but you can use more complicated scenarious. You can have more than one group of scripts. Each of these groups has its own section under `scripts`. You can add as much groups as you want. To see, what the scripts actually will be executed with your settings, you can use [status](../Command-Line-Options#status) command, as we did earlier.
 
-Let's continue our example. Create a new folder with name `views`, create a script with name '004.sql' inside it. Add a new script group to your config file. It is looks like this now:
+Let's continue our example. Add a new script with the name '004.sql', than create a new folder with the name `views` and create a script with the name '001_views.sql' inside it. Add a new script group to your config file. It is looks like this now:
 
 ```yaml
 # other lines is ommited
@@ -250,23 +252,189 @@ Let's continue our example. Create a new folder with name `views`, create a scri
         encoding: utf-8         # scripts' encoding, default utf-8
         filter:                 # Wildcard or regex filter. Regex should be surrounded by forward slashes - for example /\d2\.sql/. By default, all scripts are included
         matchFullPath: no       # yes / no (default). If yes, then the filter is applied to a full file path
-# ADDED LINE. Notice the dash sign:
-    -   folder: views
+
+    -   folder: views           # <<<<< Add this line. Notice the dash sign before
 ```
 
-The section `scripts` contains an array of objects with the following parameters:
+Let's see, what we have got:
 
-* `folder` - a path to a folder that contains scripts. The path can be absolute or relative against to the configuration file folder.
-* `subFolders` - `yes`, if you want to include subfolders, or `no` if you don't (this is the default behaviour).
-* `encoding` - script files' encoding. You can use any supported encoding but I recommend to use 'utf-8' (which is by-default) or 'utf-16' encoding.
-* `order` - order of the whole group of scripts, described by this section (folder and subfolders). See explanation below about script ordering.
-* `runAlways` - if you want to run these scripts each time when the `dbup upgrade` command is executed, set this option to `yes`. This is a good idea to have a distinct folder with idempotent scripts to create or update views, stored procedures and so on and run them all after each upgrade.
-* `filter` - Contains wildcard filter or regular expression. Notice, that you can grab only `*.sql` files regardless the fileter because the DbUp engine filters out `*.sql` files at first, and then applies the filter. The filter should match the whole file name including an extension, for example, `*_views.sql`. Of course, you can write something like the `*_views.*` and it finds the same `*.sql` files, but the `003_views.pl` file will not be found. If you want to use a regular expression, you should surround the filter by forward slashes. The file name is matched as a whole string, so you don't need to add '^' or '$' signs, but you still need to add a file extension, for example, `/\d{3}_[^\.]+\.sql/`, or ignore it (`/\d{3}_.+/`). The filter consider only a file name without an extension. You can set the `matchFullPath` option to `yes` to change this and force engine to use the full absolute file path in comparison.
-* `matchFullPath` - Used with conjunction with `filter` option.
+```bash
+> dbup status -n
 
-Notes about script ordering. The DbUp engine gathers all scripts into a plain list regardless their directories. Each script has an order and a file name without extension. The engine sorts all the scripts by the order at first and than by the name. All scripts in one group has the same order as you can see above.
+You have 2 more scripts to execute.
 
-## Variables section
+These scripts will be executed:
+    001_views.sql
+    004.sql
+```
 
-The full explanation is provided in [Using Variables](Using-Variables.md) section.
+Ok, it works as expected. If you forget to add `folder` option to your configuration file, you won't see `001_views.sql` to execute. You can play around with that. But now we have another problem. We are seeing the `001_views.sql` script before `004.sql`. What if we want all of our scripts from the `views` folder always be executed after all other scripts from our root folder?
 
+#### Script group order
+
+Here is the group order comes into play. Each group has an `order` option. By default it equals to 100. Let's solve our problem. Add `order: 200` to your configuration file:
+
+```yaml
+# other lines is ommited
+  scripts:
+# other lines is ommited
+
+    -   folder: views           # <<<<< Add this line. Notice the dash sign before
+        order: 200
+```
+
+That is the result:
+
+```bash
+> dbup status -n
+
+Database upgrade is required.
+You have 2 more scripts to execute.
+
+These scripts will be executed:
+    004.sql
+    001_views.sql
+```
+
+Now, our scripts will be executed in the proper order. That is the DbUp engine gathers all scripts into a flat list regardless their directories. Each script has an order (given from its group) and a file name without a path. The engine sorts all the scripts by the order first and than by the file name.
+
+The last thing you should know about using folders that you can use an absolute or relative path to the folder. A relative path is counted from the configuration file folder. Notice, that the sub-folders will not be considered. You should add `subFolders: yes` option if you want to.
+
+#### Filter
+
+So far so good, but what if we want to select only part of the scripts based on their names istead of a folder? We can do this with `filter` option inside each of the groups.
+
+To see how it works add a new folder with the name `procs` and add a couple of scripts into it - `001_procs.sql`, `002_triggers.sql`. Than add a new group of scripts into your config file with our new folder but in this case add the option `filter`:
+
+```yaml
+  scripts:
+# other lines is ommited
+    -   folder: views
+        order: 200
+
+    -   folder: procs           # <<<<< Add this line
+        order: 300
+        filter: "*_procs.sql"
+```
+
+Don't remember to add the `order` option and note the double quotes which is needed because of asterisk sign at the beginning of our filter. Hit the `status` to look what's going on:
+
+```bash
+> dbup status -n
+
+Database upgrade is required.
+You have 3 more scripts to execute.
+
+These scripts will be executed:
+    004.sql
+    001_views.sql
+    001_procs.sql
+```
+
+We don't see the `002_triggers.sql` script and that is the exactly what we have wanted to achieve. Of course, you can place these scripts in any folder including root one.
+
+Let's take a closer look at the value of the `filter` option. You can use either wildcard filter or regular expression. To use a regular expression, you should surround the filter by forward slashes. A file name is matched as a whole string without a file path, but with an extension, e.g. `/\d{3}_.+/`. If you want to match a full path, you should add the option `matchFullPath: yes` to the group.
+
+Please, note, that you can't use scripts with the extension other than the `*.sql` regardless the filter you use. This is because the DbUp engine filters out `*.sql` files first, and only then it applies your filter. But your filter should match extension correctly. For example, the `/\d{3}_.+/` and `/\d{3}_.sql/` filters are correct, but the filter `/\d{3}_.pl/` will never match any script event it exists in the folder. Be aware of that.
+
+#### Always executed scripts
+
+Usually, this is a good idea to have a distinct folder with idempotent scripts to create or update views, stored procedures and so on and run them each time when the `dbup upgrade` command is executed. In this case you can add the option `runAlways: yes` to the group.
+
+#### Encoding
+
+You can use any supported encoding for your script files, but I recommend to use the 'utf-8' (which is by default) or the 'utf-16' encoding. In any case you can add the `encoding: <your-encoding>` option to the group, e.g. `encoding: utf-16`.
+
+## Variables in the Scripts
+
+You can use variables in your scripts, which will be substituted with their real values. Suppose, we have a script with the following content:
+
+```sql
+-- 005.sql
+print '$message$'
+```
+
+You should enclose variable name between '$' signs when using it in a script. Each of the used variables should be declared in your configuration file:
+
+```yaml
+  vars:
+    message: Here you can write what you want to
+```
+
+Run `dbup upgrade` to see the result:
+
+```bash
+> dbup upgrade
+
+Beginning transaction
+Beginning database upgrade
+Checking whether journal table exists..
+Fetching list of already executed scripts.
+Executing Database Server script '005.sql'
+Checking whether journal table exists..
+Here you can write what you want to
+
+Upgrade successful
+```
+
+> Note! To see the script output in the console don't forget to turn this on in your config file (this is disabled by default):
+
+```yaml
+  logScriptOutput: yes
+```
+
+## Environment Variables
+
+What if you want to use environment variables in your scripts? You can't do this directly, but you can use them in your configuration file. Let's see an example:
+
+```yaml
+    message: $env_var$
+```
+
+You can use environment variables as a value of the variables, declared in the configuration file. Create a new script with the same content as in the example below:
+
+```sql
+-- 005.sql
+print '$message$'
+```
+
+Set the environment variable 'env_var' and run the migration to see the result:
+
+```bash
+> SET env_var=Hello from environment!
+> dbup upgrade
+
+Beginning transaction
+Beginning database upgrade
+Checking whether journal table exists..
+Fetching list of already executed scripts.
+Executing Database Server script '005.sql'
+Checking whether journal table exists..
+Hello from environment!
+
+Upgrade successful
+```
+
+> Note. If you are wondering, why do not use environment variables directly in the scripts, this is because of the security reasons. You can use only specified variables and can steal no variable from environment inadvertantly or intentionally.
+
+## Using .env files
+
+You can use '.env' file (or files) to store environment variables' values. The format of this file is pretty simple. Each line of the file contains a variable's name and value separated by the sign '=', e.g.:
+
+```bash
+VAR1=VALUE1
+VAR2=VALUE2
+```
+
+DbUp-Cli uses all the sources of environment variables in certain order:
+
+* OS (process) environment variables;
+* '.env' in the current folder;
+* '.env' next to a configuration file, whether default 'dbup.yml' file or specified via command line;
+* Additional files, specified in the command line. In this case you should use '-e' or '--env' option to specify one or more files, each of them can have any name:
+
+```bash
+dbup upgrade -e "file.1.env" "relative-path/file.2.txt" "absolute-path\file.3.txt"
+```
+
+An environment variable will be overriden with the variable with the same name declared in the '.env' file in the current directory, which will be overriden by the next one from the '.env', placed next to the configuration file, and then will have been overriden by variables in files 'file.1.env', 'file.2.txt' and so on. The last ones are applying in order of occurence in a command line.
