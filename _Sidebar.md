@@ -6,7 +6,11 @@
   * [Logging Options](./Home#logging-options)
   * [Script Selection](./Home#script-selection)
     * [Folders](./Home#folders)
-    * [Script group order](./Home#script-group-order)
+    * [Scripts order](./Home#scripts-order)
+    * [Filter](./Home#filter)
+    * [Always Executed Scripts](./Home#always-executed-scripts)
+    * [Encoding](./Home#encoding)
+  * [Variables in the Scripts](./Home#variables-in-the-scripts)
 
 [](./Home#)
 [](./Home#)
