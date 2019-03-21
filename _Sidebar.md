@@ -11,9 +11,5 @@
     * [Always Executed Scripts](./Home#always-executed-scripts)
     * [Encoding](./Home#encoding)
   * [Variables in the Scripts](./Home#variables-in-the-scripts)
-
-[](./Home#)
-[](./Home#)
-[](./Home#)
-
-https://github.com/drwatson1/dbup-cli/wiki#script-group-order
+  * [Environment Variables](./Home#environment-variables)
+  * [Using .env Files](./Home#using-env-files)
