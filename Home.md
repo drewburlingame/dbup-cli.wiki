@@ -208,7 +208,7 @@ dbup init path/to/your/file.yml
 
 The path can be absolute or relative against a current directory.
 
-### Required options
+### Required Options
 
 Let's see at the top level options in the file. The only required ones are:
 
@@ -234,7 +234,7 @@ You can enable or disable console output from DbUp engine and from scripts separ
 * logToConsole - yes by-default or no, if you don't want to see output from DbUp engine;
 * logScriptOutput - no by-default or yes, if you want to see script output, for example the string `PRINT 'Hello from SQL-script'`in your SQL-script will print `Hello from SQL-script` to the console.
 
-### Script selection
+### Script Selection
 
 #### Folders
 
@@ -270,7 +270,7 @@ These scripts will be executed:
 
 Ok, it works as expected. If you forget to add `folder` option to your configuration file, you won't see `001_views.sql` to execute. You can play around with that. But now we have another problem. We are seeing the `001_views.sql` script before `004.sql`. What if we want all of our scripts from the `views` folder always be executed after all other scripts from our root folder?
 
-#### Script group order
+#### Scripts Order
 
 Here is the group order comes into play. Each group has an `order` option. By default it equals to 100. Let's solve our problem. Add `order: 200` to your configuration file:
 
@@ -337,7 +337,7 @@ Let's take a closer look at the value of the `filter` option. You can use either
 
 Please, note, that you can't use scripts with the extension other than the `*.sql` regardless the filter you use. This is because the DbUp engine filters out `*.sql` files first, and only then it applies your filter. But your filter should match extension correctly. For example, the `/\d{3}_.+/` and `/\d{3}_.sql/` filters are correct, but the filter `/\d{3}_.pl/` will never match any script event it exists in the folder. Be aware of that.
 
-#### Always executed scripts
+#### Always Executed Scripts
 
 Usually, this is a good idea to have a distinct folder with idempotent scripts to create or update views, stored procedures and so on and run them each time when the `dbup upgrade` command is executed. In this case you can add the option `runAlways: yes` to the group.
 
@@ -417,7 +417,7 @@ Upgrade successful
 
 > Note. If you are wondering, why do not use environment variables directly in the scripts, this is because of the security reasons. You can use only specified variables and can steal no variable from environment inadvertantly or intentionally.
 
-## Using .env files
+## Using .env Files
 
 You can use '.env' file (or files) to store environment variables' values. The format of this file is pretty simple. Each line of the file contains a variable's name and value separated by the sign '=', e.g.:
 
