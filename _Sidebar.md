@@ -12,7 +12,6 @@
   * [Variables in the Scripts](./Home#variables-in-the-scripts)
   * [Environment Variables](./Home#environment-variables)
   * [Using .env Files](./Home#using-env-files)
-
 * [Command Line Options](./Command-Line-Options)
   * [init](./Command-Line-Options#init)
   * [upgrade](./Command-Line-Options#upgrade)
