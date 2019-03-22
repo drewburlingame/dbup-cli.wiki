@@ -51,7 +51,7 @@ In case you are using MS SQL Server as a database server you can just set up an 
 SET CONNSTR=Data Source=(localdb)\dbup;Initial Catalog=MyDb;Integrated Security=True
 ```
 
-Or you can put connection string to the configuration file directly if you want. 
+Or you can put connection string to the configuration file directly if you want.
 Let's run a migration and see what happens:
 
 ```bash
@@ -178,9 +178,7 @@ dbUp:
   version: 1                    # should be 1
   provider: sqlserver           # DB provider: sqlserver
   connectionString: $CONNSTR$   # Connection string to DB. For example, "Data Source=(localdb)\dbup;Initial Catalog=MyDb;Integrated Security=True" for sqlserver
-  transaction: Single           # Single (default) / PerScript / None
-  logScriptOutput: no           # yes / no (default)
-  logToConsole: yes             # yes (default) / no
+  transaction: None           # Single (default) / PerScript / None
   scripts:
     -   folder:                 # absolute or relative (to this file) path to a folder with *.sql files
         subFolders: no          # yes / no (default)
@@ -223,16 +221,9 @@ All other parameters are optional including `scripts` section, and have default 
 
 You can choose one of three modes by putting the value for the `transaction` option:
 
-* `Single` - This mode will be used by default. All scripts will be executed in one transaction scope. If one of the scripts will be failed, all changes will be rolled back. Be careful with this mode because not all of the instructions can be rolled back. It depends on a database provider.
+* `Single` - All scripts will be executed in one transaction scope. If one of the scripts will be failed, all changes will be rolled back. Be careful with this mode because not all of the instructions can be rolled back. It depends on a database provider.
 * `PerScript` - A new transaction will be created for each of the scripts.
-* `None` - A transaction will not be used.
-
-### Logging Options
-
-You can enable or disable console output from DbUp engine and from scripts separately:
-
-* logToConsole - yes by-default or no, if you don't want to see output from DbUp engine;
-* logScriptOutput - no by-default or yes, if you want to see script output, for example the string `PRINT 'Hello from SQL-script'`in your SQL-script will print `Hello from SQL-script` to the console.
+* `None` - This mode will be used by default. A transaction will not be used.
 
 ### Script Selection
 
@@ -361,7 +352,7 @@ You should enclose variable name between '$' signs when using it in a script. Ea
     message: Here you can write what you want to
 ```
 
-Run `dbup upgrade` to see the result:
+Run `dbup upgrade -v detailed` to see the result:
 
 ```bash
 > dbup upgrade
@@ -377,11 +368,7 @@ Here you can write what you want to
 Upgrade successful
 ```
 
-> Note! To see the script output in the console don't forget to turn this on in your config file (this is disabled by default):
-
-```yaml
-  logScriptOutput: yes
-```
+> Note! To see the script output in the console don't forget to add `-v detailed` command line option.
 
 ## Environment Variables
 
