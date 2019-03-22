@@ -12,3 +12,12 @@
   * [Variables in the Scripts](./Home#variables-in-the-scripts)
   * [Environment Variables](./Home#environment-variables)
   * [Using .env Files](./Home#using-env-files)
+
+* [Command Line Options](../Command-Line-Options)
+  * [init](../Command-Line-Options#init)
+  * [upgrade](../Command-Line-Options#upgrade)
+  * [status](../Command-Line-Options#status)
+  * [mark-as-executed](../Command-Line-Options#mark-as-executed)
+  * [drop](../Command-Line-Options#drop)
+  * [version](../Command-Line-Options#version)
+  * [help](../Command-Line-Options#help)

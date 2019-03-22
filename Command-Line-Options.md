@@ -1,22 +1,49 @@
-## help
+## init
 
 ```bash
-dbup help
+dbup init [path-to-config/config-name.yml]
 ```
 
-Displays brief description of all of the commands. To get more information about specific command type command name after 'help':
+Creates a default configuration file in a current directory or at the specified location.
+
+|Option|Description|
+|-|-|
+|  path/to/config/file.yml        | Optional, by default - dbup.yml. A path to a configuration file. The path can be absolute or relative against a current directory
+
+## upgrade
 
 ```bash
-dbup help upgrade
+dbup upgrade [path-to-config/config-name.yml] [--ensure] [-e path-to-env]
 ```
 
-## version
+Runs a database migration:
 
 ```bash
-dbup version
+> dbup upgrade
+
+Beginning transaction
+Beginning database upgrade
+Checking whether journal table exists..
+Fetching list of already executed scripts.
+Executing Database Server script '002.sql'
+Checking whether journal table exists..
+Upgrade successful
 ```
 
-Displays a current version.
+|Option|Description|
+|-|-|
+|--ensure|Create a database if not exists
+|  -e, --env                  |Path to an environment file. Can be more than one file specified devided by space. The path can be absolute or relative against a current directory
+|  path/to/config/file.yml        | Optional, by default - dbup.yml. A path to a configuration file. The path can be absolute or relative against a current directory
+|-v, --verbosity|Verbosity level. Can be one of: detail, normal or min. By default uses normal. See below.
+
+### Verbosity level
+
+|Verbosity|Descripton|
+|-|-|
+|min|If you don't want to see neither output from DbUp engine nor scripts output|
+|normal|If you want to see output from DbUp engine|
+|detail|If you want to see scripts output as well as output from DbUp engine. For example the string `PRINT 'Hello from SQL-script'`in your SQL-script will print `Hello from SQL-script` to the console.|
 
 ## status
 
@@ -61,19 +88,6 @@ Already executed scripts:
 |  -e, --env                  |Path to an environment file. Can be more than one file specified devided by space. The path can be absolute or relative against a current directory
 |  path/to/config/file.yml        | Optional, by default - dbup.yml. A path to a configuration file. The path can be absolute or relative against a current directory
 
-## drop
-
-```bash
-dbup drop [path-to-config/config-name.yml] [-e path-to-env]
-```
-
-Drops the database.
-
-|Option|Description|
-|-|-|
-|  -e, --env                  |Path to an environment file. Can be more than one file specified devided by space. The path can be absolute or relative against a current directory
-|  path/to/config/file.yml        | Optional, by default - dbup.yml. A path to a configuration file. The path can be absolute or relative against a current directory
-
 ## mark-as-executed
 
 ```bash
@@ -87,51 +101,37 @@ Does the same things the 'upgrade' command does, but without actual execution of
 |--ensure|Create a database if not exists
 |  -e, --env                  |Path to an environment file. Can be more than one file specified devided by space. The path can be absolute or relative against a current directory
 |  path/to/config/file.yml        | Optional, by default - dbup.yml. A path to a configuration file. The path can be absolute or relative against a current directory
-|-v, --verbosity|Verbosity level. Can be one of: detail, normal or min. By default uses normal. See [upgrade](#verbosity-level) for details.
+|-v, --verbosity|Verbosity level. Can be one of: detail, normal or min. By default uses normal. See [upgrade](#verbosity-level) command for details.
 
-## upgrade
-
-```bash
-dbup upgrade [path-to-config/config-name.yml] [--ensure] [-e path-to-env]
-```
-
-Runs a database migration:
+## drop
 
 ```bash
-> dbup upgrade
-
-Beginning transaction
-Beginning database upgrade
-Checking whether journal table exists..
-Fetching list of already executed scripts.
-Executing Database Server script '002.sql'
-Checking whether journal table exists..
-Upgrade successful
+dbup drop [path-to-config/config-name.yml] [-e path-to-env]
 ```
+
+Drops the database.
 
 |Option|Description|
 |-|-|
-|--ensure|Create a database if not exists
 |  -e, --env                  |Path to an environment file. Can be more than one file specified devided by space. The path can be absolute or relative against a current directory
 |  path/to/config/file.yml        | Optional, by default - dbup.yml. A path to a configuration file. The path can be absolute or relative against a current directory
-|-v, --verbosity|Verbosity level. Can be one of: detail, normal or min. By default uses normal. See below.
 
-### Verbosity level
-
-|Verbosity|Descripton|
-|-|-|
-|min|If you don't want to see neither output from DbUp engine nor scripts output|
-|normal|If you want to see output from DbUp engine|
-|detail|If you want to see scripts output as well as output from DbUp engine. For example the string `PRINT 'Hello from SQL-script'`in your SQL-script will print `Hello from SQL-script` to the console.|
-
-## init
+## version
 
 ```bash
-dbup init [path-to-config/config-name.yml]
+dbup version
 ```
 
-Creates a default configuration file in a current directory or at the specified location.
+Displays a current version.
 
-|Option|Description|
-|-|-|
-|  path/to/config/file.yml        | Optional, by default - dbup.yml. A path to a configuration file. The path can be absolute or relative against a current directory
+## help
+
+```bash
+dbup help
+```
+
+Displays brief description of all of the commands. To get more information about specific command type command name after 'help':
+
+```bash
+dbup help upgrade
+```
