@@ -3,7 +3,6 @@
 * [Configuration File](./Home#configuration-file)
   * [Required Options](./Home#required-options)
   * [Transaction Related Options](./Home#transaction-related-options)
-  * [Logging Options](./Home#logging-options)
   * [Script Selection](./Home#script-selection)
     * [Folders](./Home#folders)
     * [Scripts order](./Home#scripts-order)
