@@ -334,7 +334,7 @@ Usually, this is a good idea to have a distinct folder with idempotent scripts t
 
 #### Encoding
 
-You can use any supported encoding for your script files, but I recommend to use the 'utf-8' (which is by default) or the 'utf-16' encoding. In any case you can add the `encoding: <your-encoding>` option to the group, e.g. `encoding: utf-16`.
+You can use any supported encoding for your script files, but I recommend to use the 'utf-8' (which is by default) or the 'utf-16' encoding. In any case you can add the `encoding: <your-encoding>` option to the group, e.g. `encoding: utf-16`. You can see a list of supported encodings [here](https://docs.microsoft.com/en-us/dotnet/api/system.text.encoding?view=netcore-2.1).
 
 ## Variables in the Scripts
 
