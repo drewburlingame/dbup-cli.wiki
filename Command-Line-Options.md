@@ -87,7 +87,7 @@ Does the same things the 'upgrade' command does, but without actual execution of
 |--ensure|Create a database if not exists
 |  -e, --env                  |Path to an environment file. Can be more than one file specified devided by space. The path can be absolute or relative against a current directory
 |  path/to/config/file.yml        | Optional, by default - dbup.yml. A path to a configuration file. The path can be absolute or relative against a current directory
-|-v, --verbosity|Verbosity level. Can be one of: detail, normal or min. By default uses normal. See [[upgrade|verbosity-level]] for details.
+|-v, --verbosity|Verbosity level. Can be one of: detail, normal or min. By default uses normal. See [upgrade](#verbosity-level) for details.
 
 ## upgrade
 
