@@ -33,17 +33,17 @@ Upgrade successful
 |Option|Description|
 |-|-|
 |--ensure|Create a database if not exists
-|  -e, --env                  |Path to an environment file. Can be more than one file specified devided by space. The path can be absolute or relative against a current directory
+|  -e, --env                  |Path to an environment file. Can be more than one file specified divided by space. The path can be absolute or relative against a current directory
 |  path/to/config/file.yml        | Optional, by default - dbup.yml. A path to a configuration file. The path can be absolute or relative against a current directory
-|-v, --verbosity|Verbosity level. Can be one of: detail, normal or min. By default uses normal. See below.
+|-v, --verbosity|Verbosity level. Can be one of detail, normal or min. By default uses normal. See below.
 
 ### Verbosity level
 
 |Verbosity|Descripton|
 |-|-|
-|min|If you don't want to see neither output from DbUp engine nor scripts output|
-|normal|If you want to see output from DbUp engine|
-|detail|If you want to see scripts output as well as output from DbUp engine. For example the string `PRINT 'Hello from SQL-script'`in your SQL-script will print `Hello from SQL-script` to the console.|
+|min|If you want to see neither output from DbUp engine nor scripts output|
+|normal|If you want to see the output from DbUp engine|
+|detail|If you want to see scripts output as well as output from DbUp engine. For example, the string `PRINT 'Hello from SQL-script'`in your SQL-script will print `Hello from SQL-script` to the console.|
 
 ## status
 
@@ -85,7 +85,7 @@ Already executed scripts:
 |-|-|
 |  -x, --show-executed        |(Default: false) Print names of executed scripts
 |  -n, --show-not-executed    |(Default: false) Print names of scripts to be executed
-|  -e, --env                  |Path to an environment file. Can be more than one file specified devided by space. The path can be absolute or relative against a current directory
+|  -e, --env                  |Path to an environment file. Can be more than one file specified divided by space. The path can be absolute or relative against a current directory
 |  path/to/config/file.yml        | Optional, by default - dbup.yml. A path to a configuration file. The path can be absolute or relative against a current directory
 
 ## mark-as-executed
@@ -94,14 +94,14 @@ Already executed scripts:
 dbup mark-as-executed [path-to-config/config-name.yml] [-e path-to-env]
 ```
 
-Does the same things the 'upgrade' command does, but without actual execution of the scripts. This feature can be useful when you for some reason have already executed scripts by hands and do not want these scripts will be executed while the next migration.
+Does the same things the 'upgrade' command does, but without actual execution of the scripts. This feature can be useful when you for some reason have already executed scripts by hands and do not want these scripts will be executed during the next migration.
 
 |Option|Description|
 |-|-|
 |--ensure|Create a database if not exists
-|  -e, --env                  |Path to an environment file. Can be more than one file specified devided by space. The path can be absolute or relative against a current directory
+|  -e, --env                  |Path to an environment file. Can be more than one file specified divided by space. The path can be absolute or relative against a current directory
 |  path/to/config/file.yml        | Optional, by default - dbup.yml. A path to a configuration file. The path can be absolute or relative against a current directory
-|-v, --verbosity|Verbosity level. Can be one of: detail, normal or min. By default uses normal. See [upgrade](#verbosity-level) command for details.
+|-v, --verbosity|Verbosity level. Can be one of detail, normal or min. By default uses normal. See [upgrade](#verbosity-level) command for details.
 
 ## drop
 
@@ -113,8 +113,8 @@ Drops the database.
 
 |Option|Description|
 |-|-|
-|  -e, --env                  |Path to an environment file. Can be more than one file specified devided by space. The path can be absolute or relative against a current directory
-|  path/to/config/file.yml        | Optional, by default - dbup.yml. A path to a configuration file. The path can be absolute or relative against a current directory
+|  -e, --env                  |Path to an environment file. Can be more than one file specified divided by space. The path can be absolute or relative against a current directory
+|  path/to/config/file.yml        | Optional, by default - dbup.yml. A path to a configuration file. The path can be absolute or relative against a current directory.
 
 ## version
 
@@ -130,7 +130,7 @@ Displays a current version.
 dbup help
 ```
 
-Displays brief description of all of the commands. To get more information about specific command type command name after 'help':
+Displays a brief description of all of the commands. To get more information about a specific command type command name after 'help':
 
 ```bash
 dbup help upgrade
