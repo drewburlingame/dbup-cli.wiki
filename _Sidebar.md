@@ -1,4 +1,4 @@
-* [Installation](../Home#installation)
+* [Installation](../wiki#installation)
 * [Getting Started](./Home#getting-started)
 * [Configuration File](./Home#configuration-file)
   * [Required Options](./Home#required-options)
