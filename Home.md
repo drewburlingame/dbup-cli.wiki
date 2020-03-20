@@ -178,7 +178,8 @@ dbUp:
   version: 1                    # should be 1
   provider: sqlserver           # DB provider: sqlserver
   connectionString: $CONNSTR$   # Connection string to DB. For example, "Data Source=(localdb)\dbup;Initial Catalog=MyDb;Integrated Security=True" for sqlserver
-  transaction: None           # Single (default) / PerScript / None
+  connectionTimeoutSec: 60      # Connection timeout in seconds
+  transaction: None             # Single (default) / PerScript / None
   scripts:
     -   folder:                 # absolute or relative (to this file) path to a folder with *.sql files
         subFolders: no          # yes / no (default)
@@ -216,6 +217,13 @@ Let's see at the top level options in the file. The only required ones are:
 * `connectionString` - provider-specific connection string to database. You can use environment variables here, whether the whole string as in the example or the part of it (e.g. '`Data Source=myserver;Initial Catalog=mydb;Persist Security Info=True;User ID=user;Password=$PWD$`').
 
 All other parameters are optional including `scripts` section and have default values.
+
+### Other connection-related options
+
+There is only one option:
+* `connectionTimeoutSec` - Connection timeout in seconds.
+
+The default value is `30`, which stands that if any command or query lasts longer than 30 seconds, it is interrupted.
 
 ### Transaction Related Options
 
