@@ -20,6 +20,8 @@ To uninstall the tool type the following command:
 dotnet tool uninstall -g dbup-cli
 ```
 
+As an alternative, you can download `dbup-cli.exe` from the [Releases page](https://github.com/drwatson1/dbup-cli/releases). Since the 1.2.0 version the tool is available as a standalone utility with no dependencies built against .NetFramework 4.6.2.
+
 ## Getting Started
 
 Go to an empty folder and put there one or more SQL-scripts. Each of the scripts should have an extension ".sql." They can contain any SQL instructions supported by your DBMS. They are executed one by one in alphabetical order. Thus, you should choose a script naming convention first. E.g., let's add two files. You can leave them empty for learning purposes.
