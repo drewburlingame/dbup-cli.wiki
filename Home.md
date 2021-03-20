@@ -50,7 +50,7 @@ dbUp:
 In case you are using MS SQL Server as a database server, you can just set up an environment variable with a connection string to a database to upgrade without touching the config itself. For example:
 
 ```bash
-SET CONNSTR=Data Source=(localdb)\dbup;Initial Catalog=MyDb;Integrated Security=True
+SET CONNSTR=Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=dbup;Integrated Security=True
 ```
 
 Alternatively, you can put connection string to the configuration file directly if you want.
@@ -59,7 +59,7 @@ Let's run a migration and see what happens:
 ```bash
 > dbup upgrade
 
-Cannot open database "MyDb" requested by the login. The login failed.
+Cannot open database "dbup" requested by the login. The login failed.
 Login failed for user 'yourname.'
 ```
 
@@ -68,8 +68,8 @@ You see that we have used [upgrade](../Command-Line-Options#upgrade) command and
 ```bash
 > dbup upgrade --ensure
 
-Master ConnectionString => Data Source=(localdb)\dbup;Initial Catalog=master;Integrated Security=True;Password=
-Created database MyDb
+Master ConnectionString => Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=master;Integrated Security=True;Password=
+Created database dbup
 Beginning transaction
 Beginning database upgrade
 Checking whether journal table exists..
@@ -149,13 +149,13 @@ The last thing left to see. Suppose, you want to re-create your database. You ca
 ```bash
 > dbup drop
 
-Master ConnectionString => Data Source=(localdb)\dbup;Initial Catalog=master;Integrated Security=True;Password=
+Master ConnectionString => Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=master;Integrated Security=True;Password=
 
-Dropped database MyDb
+Dropped database dbup
 
 > dbup upgrade --ensure
-Master ConnectionString => Data Source=(localdb)\dbup;Initial Catalog=master;Integrated Security=True;Password=
-Created database MyDb
+Master ConnectionString => Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=master;Integrated Security=True;Password=
+Created database dbup
 Beginning transaction
 Beginning database upgrade
 Checking whether journal table exists..
@@ -179,7 +179,7 @@ Let's take a closer look at a configuration file content and what else we can do
 dbUp:
   version: 1                    # should be 1
   provider: sqlserver           # DB provider: sqlserver
-  connectionString: $CONNSTR$   # Connection string to DB. For example, "Data Source=(localdb)\dbup;Initial Catalog=MyDb;Integrated Security=True" for sqlserver
+  connectionString: $CONNSTR$   # Connection string to DB. For example, "Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=dbup;Integrated Security=True" for sqlserver
   connectionTimeoutSec: 60      # Connection timeout in seconds
   transaction: None             # Single (default) / PerScript / None
   scripts:
