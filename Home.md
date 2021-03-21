@@ -190,6 +190,10 @@ dbUp:
         encoding: utf-8         # scripts' encoding, default utf-8
         filter:                 # Wildcard or regex filter. Regex should be surrounded by forward slashes - for example /\d2\.sql/. By default, all scripts are included
         matchFullPath: no       # yes / no (default). If yes, then the filter is applied to a full file path
+  naming:
+    useOnlyFileName: no         # Use only file name as script name. No by default
+    includeBaseFolderName: no   # Start script name from base folder name. No by default
+    prefix:                     # Add prefix to script name. Empty string by default
   vars:                         # Variables substitution. You can use these variables in your scripts as $variable_name$
     # Var1: Value1
     # Var2: Value2
@@ -345,6 +349,46 @@ Usually, this is a good idea to have a distinct folder with idempotent scripts t
 #### Encoding
 
 You can use any supported encoding for your script files, but I recommend to use the 'utf-8' (which is by default) or the 'utf-16' encoding. In any case, you can add the `encoding: <your-encoding>` option to the group, e.g. `encoding: utf-16`. You can see a list of supported encodings [here](https://docs.microsoft.com/en-us/dotnet/api/system.text.encoding?view=netcore-2.1).
+
+#### Naming
+
+Require version 1.4.0+.
+
+DbUp saves scripts that are already executed into a database. Each script gets a name as a combination of a script file name and subfolder name. For instance, let's see a folder structure:
+
+```
+RootFolder
+|--SubFolder1
+|  |--001.sql
+|--SubFolder2
+|  |--011.sql
+|--dbup.yml
+```
+
+After executing these scripts a script versions table contains two scripts with the names:
+- SubFolder1.001.sql
+- SubFolder2.011.sql
+
+This is behavior by default and it is well enough for most cases. However, sometimes you need more control over script names. The configuration file contains a section `Naming` where you can adjust the behavior:
+
+```
+  naming:
+    useOnlyFileName: no         # Use only file name as script name. No by default
+    includeBaseFolderName: no   # Start script name from base folder name. No by default
+    prefix:                     # Add prefix to the script name. Empty string by default
+```
+
+Let's see how these options influence on to script names in the example above:
+
+| Naming options | Result script names |
+|--|--|
+|useOnlyFileName: no<BR>includeBaseFolderName: no<BR>prefix:| SubFolder1.001.sql<BR>SubFolder2.011.sql |
+|useOnlyFileName: yes<BR>includeBaseFolderName: no<BR>prefix:| 001.sql<BR>011.sql |
+|useOnlyFileName: no<BR>includeBaseFolderName: yes<BR>prefix:| RootFolder.SubFolder1.001.sql<BR>RootFolder.SubFolder2.011.sql |
+|useOnlyFileName: true<BR>includeBaseFolderName: yes<BR>prefix:| RootFolder.001.sql<BR>RootFolder.011.sql |
+|useOnlyFileName: no<BR>includeBaseFolderName: yes<BR>prefix: prefix_| prefix_RootFolder.SubFolder1.001.sql<BR>prefix_RootFolder.SubFolder2.011.sql |
+
+As you can see all these options works together.
 
 ## Variables in the Scripts
 

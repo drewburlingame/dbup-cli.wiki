@@ -9,6 +9,7 @@
     * [Filter](../wiki#filter)
     * [Always Executed Scripts](../wiki#always-executed-scripts)
     * [Encoding](../wiki#encoding)
+    * [Naming](../wiki#naming)
   * [Variables in the Scripts](../wiki#variables-in-the-scripts)
   * [Environment Variables](../wiki#environment-variables)
   * [Using .env Files](../wiki#using-env-files)
