@@ -471,7 +471,9 @@ DbUp-Cli uses all the sources of environment variables in a certain order:
 
 * OS (process) environment variables;
 * '.env' in the current folder;
+* '.env.local' in the current folder
 * '.env' next to a configuration file, whether default 'dbup.yml' file or specified via command line;
+* '.env.local' next to a configuration file
 * Additional files, specified in the command line. In this case, you should use '-e' or '--env' option to specify one or more files; each of them can have any name:
 
 ```bash
