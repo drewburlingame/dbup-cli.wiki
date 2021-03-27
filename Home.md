@@ -14,6 +14,12 @@ The tool is available now anywhere in your system. You can check this by typing:
 dbup --version
 ```
 
+If you have the tool is already installed you can update it to the latest version:
+
+```bash
+dotnet tool update -g dbup-cli
+```
+
 To uninstall the tool type the following command:
 
 ```bash
