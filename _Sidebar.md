@@ -13,6 +13,7 @@
   * [Variables in the Scripts](../wiki#variables-in-the-scripts)
   * [Environment Variables](../wiki#environment-variables)
   * [Using .env Files](../wiki#using-env-files)
+  * [Custom journal table name](../wiki#custom-journal-table-name)
 * [Command Line Options](./Command-Line-Options)
   * [init](./Command-Line-Options#init)
   * [upgrade](./Command-Line-Options#upgrade)

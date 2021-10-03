@@ -203,6 +203,9 @@ dbUp:
   vars:                         # Variables substitution. You can use these variables in your scripts as $variable_name$
     # Var1: Value1
     # Var2: Value2
+#  journalTo:                   # Use 'journalTo: null' if you want to execute scripts every time when upgrade is run,
+#    schema: "schemaName"       # or specify a custom schema name
+#    table: "tableName"         # and a custom table name to store DB schema versions. By default, the table name is "SchemaVersions"
 ```
 
 As it was mentioned earlier, you can create this file by [init](../Command-Line-Options#init) command:
@@ -487,3 +490,20 @@ dbup upgrade -e "file.1.env" "relative-path/file.2.txt" "absolute-path\file.3.tx
 ```
 
 An environment variable is overridden with the variable with the same name declared in the '.env' file in the current directory, which is overridden by the next one from the '.env' file placed next to the configuration file and then it is overridden by the variables in the files 'file.1.env', 'file.2.txt' and so on. The last ones are applying in order of occurrence in a command line.
+
+## Custom journal table name
+
+Typically, you don't need to specify a journal table name. By default, it has the name "SchemaVersions" and is created automatically in a default schema. The default schema name is different for different DB providers. The following list contains default schema names for the different DB providers:
+- SQL Server: dbo
+- PostgreSQL: public
+- MySQL: the same as the DB name
+
+Be careful when specifying the schema name. It is not created automatically, so you should use an existing schema only.
+
+You can change the defaults by uncommenting `journalTo` option in your configuration file, for example:
+
+```yaml
+  journalTo:                   # Use 'journalTo: null' if you want to execute scripts whenever an upgrade is run,
+    schema: "dbo"              # or specify a custom schema name
+    table: "MyCustomJournal"   # and a custom table name to store DB schema versions. By default, the table name is "SchemaVersions"
+```
