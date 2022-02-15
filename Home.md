@@ -53,6 +53,8 @@ dbUp:
 # ... other options
 ```
 
+You can use one of the [supported db providers](../wiki#supported-db-providers) or continue with the `sqlserver` as in the example.
+
 In case you are using MS SQL Server as a database server, you can just set up an environment variable with a connection string to a database to upgrade without touching the config itself. For example:
 
 ```bash
@@ -177,6 +179,16 @@ Upgrade successful
 
 That's all. Getting started is finished. Let's see at the more elaborate options.
 
+## Supported DB Providers
+
+You can use one of the following supported providers:
+* `sqlserver` - MS SQL Server
+* `azuresql` - AzureSQL
+* `postgresql` - PostgreSQL
+* `mysql` - MySQL
+
+You specify the provider in the `provider` configuration option - see the next section.
+
 ## Configuration File
 
 Let's take a closer look at a configuration file content and what else we can do with it. Just after completing the [init](../Command-Line-Options#init) command it looks like as this:
@@ -184,10 +196,11 @@ Let's take a closer look at a configuration file content and what else we can do
 ```yaml
 dbUp:
   version: 1                    # should be 1
-  provider: sqlserver           # DB provider: sqlserver
+  provider: sqlserver           # DB provider: sqlserver, postgresql, mysql, azuresql
   connectionString: $CONNSTR$   # Connection string to DB. For example, "Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=dbup;Integrated Security=True" for sqlserver
-  connectionTimeoutSec: 60      # Connection timeout in seconds
-  transaction: None             # Single (default) / PerScript / None
+  connectionTimeoutSec: 30      # Connection timeout in seconds
+  disableVars: no               # yes / no (default). If yes, then the variable substitution is disabled
+  transaction: None             # Single / PerScript / None (default)
   scripts:
     -   folder:                 # absolute or relative (to this file) path to a folder with *.sql files
         subFolders: no          # yes / no (default)
@@ -199,7 +212,7 @@ dbUp:
   naming:
     useOnlyFileName: no         # Use only file name as script name. No by default
     includeBaseFolderName: no   # Start script name from base folder name. No by default
-    prefix:                     # Add prefix to script name. Empty string by default
+    prefix:                     # Add prefix to the script name. Empty string by default
   vars:                         # Variables substitution. You can use these variables in your scripts as $variable_name$
     # Var1: Value1
     # Var2: Value2
@@ -228,14 +241,14 @@ Let's see at the top level options in the file. The only required ones are:
 
 * `dbUp` - the root of a configuration;
 * `version` - should be 1 for now;
-* `provider` - the only supported provider is 'sqlserver' for now;
+* `provider` - one of the [supported providers](../wiki#supported-db-providers)
 * `connectionString` - provider-specific connection string to database. You can use environment variables here, whether the whole string as in the example or the part of it (e.g. '`Data Source=myserver;Initial Catalog=mydb;Persist Security Info=True;User ID=user;Password=$PWD$`').
 
 All other parameters are optional including `scripts` section and have default values.
 
 ### Other connection-related options
 
-There is only one option:
+There is the only option:
 * `connectionTimeoutSec` - Connection timeout in seconds.
 
 The default value is `30`, which stands that if any command or query lasts longer than 30 seconds, it is interrupted.
@@ -433,6 +446,8 @@ Upgrade successful
 
 > Note! To see the script output in the console don't forget to add `-v detailed` command line option.
 
+There are cases when you don't want to substitute variables. For example, you can use PostgreSQL scripts with `$body$` and `$function$` keywords, or it may be due to security reasons. You can suppress variable substitution with the `disableVars` option set to `yes`.
+
 ## Environment Variables
 
 What if you want to use environment variables in your scripts? You can't do this directly, but you can use them in your configuration file. Let's see an example:
@@ -494,7 +509,7 @@ An environment variable is overridden with the variable with the same name decla
 ## Custom journal table name
 
 Typically, you don't need to specify a journal table name. By default, it has the name "SchemaVersions" and is created automatically in a default schema. The default schema name is different for different DB providers. The following list contains default schema names for the different DB providers:
-- SQL Server: dbo
+- SQL Server and AzureSQL: dbo
 - PostgreSQL: public
 - MySQL: the same as the DB name
 

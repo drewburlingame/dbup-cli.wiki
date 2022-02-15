@@ -1,5 +1,6 @@
 * [Installation](../wiki#installation)
 * [Getting Started](../wiki#getting-started)
+* [Supported DB Providers](../wiki#supported-db-providers)
 * [Configuration File](../wiki#configuration-file)
   * [Required Options](../wiki#required-options)
   * [Transaction Related Options](../wiki#transaction-related-options)
