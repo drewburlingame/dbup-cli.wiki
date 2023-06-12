@@ -186,6 +186,7 @@ You can use one of the following supported providers:
 * `azuresql` - AzureSQL
 * `postgresql` - PostgreSQL
 * `mysql` - MySQL
+* `cockroachdb` - CockroachDB
 
 You specify the provider in the `provider` configuration option - see the next section.
 
