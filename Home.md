@@ -5,7 +5,7 @@ First of all, you should install [.Net Core](https://dotnet.microsoft.com/downlo
 From a console run the following command:
 
 ```bash
-dotnet tool install --global dbup-cli
+dotnet tool install --global dbup-cli-2
 ```
 
 The tool is available now anywhere in your system. You can check this by typing:
@@ -17,16 +17,14 @@ dbup --version
 If you have the tool is already installed you can update it to the latest version:
 
 ```bash
-dotnet tool update -g dbup-cli
+dotnet tool update -g dbup-cli-2
 ```
 
 To uninstall the tool type the following command:
 
 ```bash
-dotnet tool uninstall -g dbup-cli
+dotnet tool uninstall -g dbup-cli-2
 ```
-
-As an alternative, you can download `dbup-cli.exe` from the [Releases page](https://github.com/drwatson1/dbup-cli/releases). Since the 1.2.0 version the tool is available as a standalone utility with no dependencies built against .NetFramework 4.6.2.
 
 ## Getting Started
 
@@ -90,7 +88,7 @@ Executing Database Server script '002.sql'
 Upgrade successful
 ```
 
-Voila! The engine had created the database for us, and then have executed our scripts. An option `--ensure` allow the engine to create a new database if it doesn't exist. You can find more information [here](../Command-Line-Options#upgrade).  Try to run the same command one more time:
+Voila! The engine had created the database for us, and then have executed our scripts. The option `--ensure` allow the engine to create a new database if it doesn't exist. You can find more information [here](../Command-Line-Options#upgrade).  Try to run the same command one more time:
 
 ```bash
 > dbup upgrade
@@ -186,9 +184,10 @@ You can use one of the following supported providers:
 * `azuresql` - AzureSQL
 * `postgresql` - PostgreSQL
 * `mysql` - MySQL
-* `cockroachdb` - CockroachDB
 
 You specify the provider in the `provider` configuration option - see the next section.
+
+It is fairly trivial to add support for another database assuming there's already a DbUp provider for it. Official providers can be found at https://github.com/DbUp.
 
 ## Configuration File
 
